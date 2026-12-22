@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reckoner daily estimation game</title>
+<meta name="claude:search" content="Reckoner is a timed daily estimation game with a bright game-show look: you get six number questions with 30 seconds each, some marked as niche deep cuts, type a guess, and a glass tube with a cartoon face fills up toward the hidden answer, overflowing if you guess too high. Each result plays its own sound, screen shake and animation by how close you were, from a sad trombone and snow to a fanfare and gold confetti for a guess within 1%. A new set of six questions arrives each day at midnight Eastern. It ends with your total, a chart of typical scores, your streak and stats, a countdown to the next puzzle and a copyable share card, like Wordle or Krillion style daily games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div class="logo disp">reck<span>oner</span></div>
+  <div class="meta" id="meta">How close can you reckon?</div>
+  <div class="dots" id="dots"></div>
+  <button class="mute" id="mute" aria-label="Sound on or off">Sound on</button>
+</header>
+<p class="sample">Six numbers a day. Guess how big. New puzzle at midnight Eastern.</p>
+
+<main id="main">
+<div class="game" id="game">
+  <section class="card">
+    <div class="qrow"><div class="qn" id="qn">Question 1 of 6</div><div class="deep" id="deep" hidden>Deep cut</div></div>
+    <div class="trow" id="trow" hidden><div class="timer"><i id="tbar"></i></div><b id="tsec">30s</b></div>
+    <h1 class="q" id="q"></h1>
+    <p class="unit" id="unit"></p>
+    <form class="row" id="form" autocomplete="off">
+      <input id="guess" inputmode="decimal" placeholder="I reckon… e.g. 2.5m" aria-label="Your guess">
+      <button class="go" id="go" disabled>Reckon it</button>
+    </form>
+    <p class="hint" id="hint">Shortcuts work: 300k, 2.5m, 1.2b</p>
+    <div class="reveal" id="reveal">
+      <div class="tier disp" id="tier"></div>
+      <div class="pts" id="pts"></div>
+      <div class="facts" id="facts"></div>
+      <p class="crowd" id="crowd"></p>
+      <p class="crowd"><a id="src" href="#" target="_blank" rel="noopener">Where this answer comes from</a></p>
+      <div class="row"><button class="go" id="next">Next question</button></div>
+    </div>
+  </section>
+
+<section class="stage" id="stage" aria-hidden="true">
+    <div class="stagecap" id="cap">The dashed line will show the real answer</div>
+    <div class="tubewrap" id="tw">
+      <div class="tube">
+        <div class="liq" id="liq"></div>
+        <svg class="face" id="face" viewBox="0 0 90 80">
+          <circle class="eye" cx="27" cy="30" r="13"/><circle class="eye" cx="63" cy="30" r="13"/>
+          <g id="pups"><circle class="pup" cx="27" cy="32" r="6"/><circle class="pup" cx="63" cy="32" r="6"/></g>
+          <g class="lids" style="transform-origin:45px 17px"><rect x="13" y="16" width="28" height="28" rx="14" fill="#fffaf0" stroke="#15121f" stroke-width="3"/><rect x="49" y="16" width="28" height="28" rx="14" fill="#fffaf0" stroke="#15121f" stroke-width="3"/></g>
+          <path class="happy" d="M15 34 Q27 18 39 34 M51 34 Q63 18 75 34"/>
+          <circle class="cheek" cx="12" cy="52" r="6"/><circle class="cheek" cx="78" cy="52" r="6"/>
+          <path class="mouth" id="mouth" d="M37 58 Q45 62 53 58"/>
+        </svg>
+      </div>
+      <div class="lip"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="mark" id="mark"><span id="ans"></span></div>
+      <div class="glabel" id="gl"></div>
+    </div>
+    <div class="over disp" id="over">Too high!</div>
+    <div class="under disp" id="under">Too low!</div>
+    <div class="big disp" id="big">DEAD<br>ON!</div>
+  </section>
+</div>
+
+<div class="results" id="results">
+  <section class="card">
+    <div class="qn">Today's result</div>
+    <div class="total disp" id="total">0 pts</div>
+    <div class="beat" id="beat"></div>
+    <div class="hist" id="hist"></div>
+    <div class="axis"><span>0 pts</span><span id="axlbl">Typical scores</span><span id="axmax"></span></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section class="card">
+    <div class="qn">Share card</div>
+    <pre id="share"></pre>
+    <div class="row"><button class="go" id="copy">Copy result</button></div>
+    <p class="hint" id="copied"></p>
+    <div class="qn">Your stats</div>
+    <div class="stats" id="stats"></div>
+    <div class="nextp">Next puzzle in <b id="next-in">--:--:--</b></div>
+  </section>
+</div>
+</main>
+<div class="flash" id="flash"></div>
+<canvas id="fx"></canvas>
+
+<script src="js/config.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
