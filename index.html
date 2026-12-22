@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reckoner daily estimation game</title>
-<meta name="claude:search" content="Reckoner is a timed daily estimation game with a bright game-show look: you get six number questions with 30 seconds each, some marked as niche deep cuts, type a guess, and a glass tube with a cartoon face fills up toward the hidden answer, overflowing if you guess too high. Each result plays its own sound, screen shake and animation by how close you were, from a sad trombone and snow to a fanfare and gold confetti for a guess within 1%. A new set of six questions arrives each day at midnight Eastern. It ends with your total, a chart of typical scores, your streak and stats, a countdown to the next puzzle and a copyable share card, like Wordle or Krillion style daily games.">
+<meta name="claude:search" content="Reckoner is a timed daily estimation game with a bright game-show look: you get six number questions with 30 seconds each, some marked as niche deep cuts, type a guess, and a golf ball rolls across a putting green while a cartoon brain caddie watches. The closer your guess, the closer it stops to the hole, from a splash in the water up to a Hole in One with a fanfare and confetti for a guess within 1%. A new set of six questions arrives each day at midnight Eastern. It ends with your total, a curve of typical scores, your streak and stats, a countdown to the next puzzle and a copyable share card, like Wordle or Krillion style daily games.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
@@ -16,11 +16,30 @@
   <div class="dots" id="dots"></div>
   <button class="mute" id="mute" aria-label="Sound on or off">Sound on</button>
 </header>
-<p class="sample">Six numbers a day. Guess how big. New puzzle at midnight Eastern.</p>
+<p class="sample">Six numbers a day. How close can you reckon? New puzzle at midnight Eastern.</p>
 
 <main id="main">
 <div class="game" id="game">
-  <section class="card">
+  <section class="card home" id="home">
+    <div class="hometop"><h1 class="q">Guess six numbers.</h1><svg class="homebrain" id="home-mascot" viewBox="-20 -6 154 120" aria-hidden="true"></svg></div>
+    <ol class="rules">
+      <li><b>Type your best guess.</b> Everyone gets the same six questions each day.</li>
+      <li><b>Beat the clock.</b> You have <span id="home-time">30</span> seconds per question. When time runs out, whatever you've typed counts.</li>
+      <li><b>Get close to score.</b> The nearer the answer, the more points: up to <span id="home-top">100 points for a Hole in One</span>.</li>
+    </ol>
+    <div class="stats two">
+      <div><b id="home-streak">0</b><small>Day streak</small></div>
+      <div><b id="home-best">–</b><small>Highest score</small></div>
+    </div>
+    <button class="go" id="start">Start</button>
+    <p class="hint" id="home-hint"></p>
+  </section>
+  <section class="card scoring" id="scoring">
+    <h2 class="disp">How scoring works</h2>
+    <svg class="legend" id="legend" role="img" aria-label="Scoring zones, ranges and points"></svg>
+    <p class="hint">Guess too low and the ball stops short. Too high and it rolls long. Half the answer and double the answer score the same.</p>
+  </section>
+  <section class="card" id="qcard">
     <div class="qrow"><div class="qn" id="qn">Question 1 of 6</div><div class="deep" id="deep" hidden>Deep cut</div></div>
     <div class="trow" id="trow" hidden><div class="timer"><i id="tbar"></i></div><b id="tsec">30s</b></div>
     <h1 class="q" id="q"></h1>
@@ -41,37 +60,28 @@
   </section>
 
 <section class="stage" id="stage" aria-hidden="true">
-    <div class="stagecap" id="cap">The dashed line will show the real answer</div>
-    <div class="tubewrap" id="tw">
-      <div class="tube">
-        <div class="liq" id="liq"></div>
-        <svg class="face" id="face" viewBox="0 0 90 80">
-          <circle class="eye" cx="27" cy="30" r="13"/><circle class="eye" cx="63" cy="30" r="13"/>
-          <g id="pups"><circle class="pup" cx="27" cy="32" r="6"/><circle class="pup" cx="63" cy="32" r="6"/></g>
-          <g class="lids" style="transform-origin:45px 17px"><rect x="13" y="16" width="28" height="28" rx="14" fill="#fffaf0" stroke="#15121f" stroke-width="3"/><rect x="49" y="16" width="28" height="28" rx="14" fill="#fffaf0" stroke="#15121f" stroke-width="3"/></g>
-          <path class="happy" d="M15 34 Q27 18 39 34 M51 34 Q63 18 75 34"/>
-          <circle class="cheek" cx="12" cy="52" r="6"/><circle class="cheek" cx="78" cy="52" r="6"/>
-          <path class="mouth" id="mouth" d="M37 58 Q45 62 53 58"/>
-        </svg>
-      </div>
-      <div class="lip"></div>
-      <div class="ticks" id="ticks"></div>
-      <div class="mark" id="mark"><span id="ans"></span></div>
-      <div class="glabel" id="gl"></div>
-    </div>
-    <div class="over disp" id="over">Too high!</div>
-    <div class="under disp" id="under">Too low!</div>
-    <div class="big disp" id="big">DEAD<br>ON!</div>
+    <div class="stagecap" id="cap"></div>
+    <svg class="green" viewBox="-165 -138 330 306">
+      <g id="course"></g>
+      <g id="ripples" style="display:none"><ellipse rx="10" ry="6"/><ellipse rx="17" ry="10.500"/></g>
+      <g id="mascot-spot" transform="translate(-148 86) scale(.66)"><g id="mascot"></g></g>
+      <g id="ball"><ellipse cx="1.500" cy="3" rx="6" ry="4.500" fill="#15121f" opacity=".25"/><circle r="6" fill="#fff" stroke="#15121f" stroke-width="2"/><path d="M-2 -1.500h.01M1.500 -2h.01M0 1.500h.01" stroke="#b9bccb" stroke-width="1.300" stroke-linecap="round"/></g>
+    </svg>
+    <div class="big disp" id="big"></div>
   </section>
 </div>
 
 <div class="results" id="results">
   <section class="card">
-    <div class="qn">Today's result</div>
+    <div class="qn" id="res-title"></div>
     <div class="total disp" id="total">0 pts</div>
     <div class="beat" id="beat"></div>
-    <div class="hist" id="hist"></div>
-    <div class="axis"><span>0 pts</span><span id="axlbl">Typical scores</span><span id="axmax"></span></div>
+    <div class="curve">
+      <div class="curveyou" id="curve-you"></div>
+      <div class="curvebox"><svg id="curve-svg" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"></svg><i class="curveline" id="curve-line"></i><i class="curvedot" id="curve-dot"></i></div>
+      <div class="axis"><span>0 pts</span><span id="axmid"></span><span id="axmax"></span></div>
+      <p class="hint" id="axlbl"></p>
+    </div>
     <div class="list" id="list"></div>
   </section>
   <section class="card">
